@@ -6,6 +6,19 @@ CryoStudio is a browser-based research prototype for gastric balloon cryoablatio
 
 ![CryoStudio home screen with the CT upload control, the stomach highlighted in the body, and a catheter entering the upper stomach.](docs/screenshots/home.png)
 
+> **Research prototype** · The cooling and pressure estimates are illustrative. This model has no clinical validation.
+
+## First walkthrough
+
+Start with the [bundled case](#run-locally). You can explore both views without an API key.
+
+| View | Try this | What the distance means |
+| --- | --- | --- |
+| **CT viewer** | Select the spleen and rotate the 3D view. | Closest gap between the segmented organ and the stomach wall in this scan. |
+| **Balloon simulation** | Deploy the balloon and move the time slider. | Distance from a structure in the reference atlas to the modeled balloon. |
+
+Switching to the simulation changes the anatomical model. A measurement in the simulation cannot predict the outcome for the selected scan.
+
 ## Explore the CT anatomy
 
 The bundled case contains 112 CT slices and 21 segmented structures. Switch between coronal, axial, and sagittal slices while rotating the 3D organs. Select the spleen in the sidebar to see where it lies. In this segmentation, its closest surface is 2.0 mm from the stomach wall.
@@ -20,7 +33,7 @@ From the case, select **Simulate the balloon**, choose **Cutaway**, and select *
 
 ![Cutaway of a deployed balloon in the stomach, with cooling controls on the left and modeled effects on nearby organs on the right.](docs/screenshots/balloon-cutaway.png)
 
-At 180 seconds in the example above, the model places the liver 4.4 mm from the balloon equator. That distance belongs to the atlas. The CT viewer measures from the stomach wall in the selected scan. Cooling and pressure estimates are illustrative and have no clinical validation.
+At 180 seconds in the example above, the model places the liver 4.4 mm from the balloon equator. That distance belongs to the atlas. The CT viewer measures from the stomach wall in the selected scan.
 
 Select **Inside**, then **Cardia**, to see the deployed balloon and the surrounding stomach wall from within the atlas.
 
@@ -33,7 +46,7 @@ Select **Inside**, then **Cardia**, to see the deployed balloon and the surround
 The bundled case needs Python 3.10 or later and a WebGL 2 browser such as Chrome or Edge. It runs without an API key or additional Python packages.
 
 ```bash
-git clone https://github.com/DarshanScripts/cryostudio.git
+git clone https://github.com/PrathamRathod14/cryostudio.git
 cd cryostudio/anatomy-viewer
 python serve.py
 ```
